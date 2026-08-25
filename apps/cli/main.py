@@ -67,6 +67,7 @@ from core.browser import (
     BrowserEngine,
     BrowserMemorySync,
     WebPageContent,
+    WebResearchService,
     WebSearchEngine,
 )
 from core.documents import (
@@ -255,6 +256,7 @@ class RAJOSApp:
         self.voice_engine = VoiceEngine(db=self.db, orchestrator=self.orchestrator)
         self.memory_extraction_service = MemoryExtractionService(db=self.db, lifecycle=self.memory_lifecycle)
         self.memory_retrieval_service = MemoryRetrievalService(db=self.db)
+        self.web_research_service = WebResearchService(db=self.db, router=self.router)
 
         self.session_id = f"sess_{int(time.time()*1000)}_{uuid.uuid4().hex[:6]}"
         self.history: List[ChatMessage] = []
@@ -728,22 +730,13 @@ class RAJOSApp:
 
     async def web_research(self, topic: str) -> None:
         """Conduct multi-source autonomous web research on a topic."""
-        search_engine = WebSearchEngine(db=self.db)
-        with console.status("[bold cyan]Conducting autonomous web research...[/]"):
-            resp = await search_engine.search(query=topic, limit=5)
-            sources = [r.url for r in resp.results]
-            key_findings = [f"{r.title}: {r.snippet}" for r in resp.results if r.snippet]
-            synthesis = f"Research synthesis for '{topic}' based on {len(resp.results)} web sources."
-            confidence = 0.85 if len(resp.results) >= 3 else 0.70
+        with console.status("[bold cyan]Conducting autonomous web research & synthesis...[/]"):
+            res = await self.web_research_service.conduct_research(topic=topic, limit=5)
+            synthesis = res["synthesis"]
+            key_findings = res["key_findings"]
+            sources = res["sources"]
+            confidence = res["confidence"]
 
-            insight_id = f"ri_{uuid.uuid4().hex[:8]}"
-            await self.db.store_research_insight(
-                insight_id=insight_id,
-                query=topic,
-                sources=sources,
-                findings=key_findings,
-                confidence=confidence,
-            )
         print_web_research_synthesis(topic, synthesis, key_findings, sources, confidence)
 
     async def web_fact_check(self, claim: str) -> Any:

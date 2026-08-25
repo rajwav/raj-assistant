@@ -18,6 +18,7 @@ from .models import (
     TrustLevel,
     WebPageContent,
 )
+from .research import WebResearchService
 from .sandbox import BrowserSandboxManager, BrowserSandboxViolationError
 from .search import WebSearchEngine
 from .security import (
@@ -47,6 +48,7 @@ __all__ = [
     "TrustLevel",
     "WebPageContent",
     "WebPageWatcher",
+    "WebResearchService",
     "WebSearchEngine",
     "decompress_response_bytes",
     "detect_charset",

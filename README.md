@@ -1,7 +1,7 @@
 # ⚡ RAJ Assistant
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Tests Passing](https://img.shields.io/badge/tests-262%20passed-brightgreen.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/tests-266%20passed-brightgreen.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-rajwav%2Fraj--assistant-blue.svg)](https://github.com/rajwav/raj-assistant)
 
@@ -59,17 +59,20 @@ RAJ Assistant bridges these workflows into a single CLI tool while ensuring your
 
 ## 📸 Screenshots
 
-### 1. Main Assistant Conversation
-![Main Assistant Conversation](docs/screenshots/01_main_assistant.png)
+### Main Assistant
+![Main Assistant](docs/screenshots/01_main_assistant.png)
 
-### 2. Cognitive Memory Dashboard (`/memory`)
+### Cognitive Memory Dashboard
 ![Cognitive Memory Dashboard](docs/screenshots/02_memory_dashboard.png)
 
-### 3. Autonomous Web Research (`raj web research "AI Agents"`)
-![Web Research Synthesis](docs/screenshots/03_web_research.png)
+### Autonomous Web Research
+![Autonomous Web Research](docs/screenshots/03_web_research.png)
 
-### 4. System Status & Subsystem Health (`raj status`)
-![System Status](docs/screenshots/04_system_status.png)
+### System Architecture & Runtime
+![System Architecture & Runtime](docs/screenshots/04_system_architecture.png)
+
+### Health & Capability Status
+![Health & Capability Status](docs/screenshots/05_health_status.png)
 
 ---
 
@@ -325,7 +328,7 @@ Run the full automated test suite:
 pytest -v tests/
 ```
 
-**Current Verification**: **262 passed tests** covering memory extraction, cognitive routing, document indexing, web research synthesis, permission enforcement, and recovery routines.
+**Current Verification**: **266 passed tests** covering memory extraction, cognitive routing, document indexing, web research synthesis, permission enforcement, and recovery routines.
 
 ---
 
