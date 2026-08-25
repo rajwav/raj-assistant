@@ -1,0 +1,17 @@
+user:
+  name: "Raj"
+  role: "AI Systems Architect & Founder"
+  working_style:
+    bias_for_action: true
+    depth: "rigorous_architectural"
+    communication_density: "high"
+    prefers_code_over_explanations: true
+  preferences:
+    primary_language: "Python"
+    backend_framework: "FastAPI"
+    database_preference: "SQLite_first"
+    testing_framework: "pytest"
+    git_conventions: "conventional_commits"
+  active_priorities:
+    - "Build and stabilize RAJ OS Core Runtime"
+    - "Achieve sub-second local automation loops"

@@ -1,0 +1,30 @@
+system:
+  name: "RAJ OS"
+  version: "0.1.0"
+  data_dir: ".raj"
+  log_level: "INFO"
+
+kernel:
+  heartbeat_interval_seconds: 30
+  max_background_workers: 4
+  graceful_shutdown_timeout_seconds: 5
+
+memory:
+  sqlite_db_name: "raj_memory.db"
+  wal_mode: true
+  decay_rate_lambda: 0.05
+  vector_dimension: 384
+  max_working_memory_items: 20
+
+router:
+  default_local_provider: "ollama"
+  default_cloud_provider: "anthropic"
+  fast_path_model: "gemini-3.6-flash"
+  flagship_coding_model: "claude-3-7-sonnet-latest"
+  local_fallback_model: "qwen2.5:7b-instruct"
+  airgap_only: false
+
+security:
+  strict_pii_filtering: true
+  auto_rollback_enabled: true
+  max_rollback_journal_entries: 500
